@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Backpack, Check, Copy, ExternalLink, FileText, Mail, MapPin } from 'lucide-react';
+import { Backpack, Check, Cloud, Copy, Cpu, ExternalLink, FileText, Mail, MapPin, Monitor, Sliders, Usb } from 'lucide-react';
 import { profile } from '../data/profile';
 import { InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from '../components/Icons';
 import { VideoSpotlight } from '../components/VideoSpotlight';
@@ -328,7 +328,77 @@ export function HomePage() {
           </a>
         </section>
 
-        {/* 4. REAL PHOTO GALLERY */}
+        {/* 4. REFRAMEDESK — OWN WINDOWS APP FOR GOPRO */}
+        <section
+          aria-labelledby="reframedesk-heading"
+          className="rounded-2xl overflow-hidden bg-[#111317] text-white shadow-sm border border-white/10"
+        >
+          <div className="grid md:grid-cols-12">
+            <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FBBF24]">
+                  <Monitor className="w-3.5 h-3.5" />
+                  <span>{profile.reframeDesk.badge}</span>
+                </span>
+                <h2
+                  id="reframedesk-heading"
+                  className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-[0.98] text-white"
+                >
+                  {profile.reframeDesk.title}
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  {profile.reframeDesk.description}
+                </p>
+
+                <ul className="mt-5 grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-200">
+                  <li className="flex items-start gap-2">
+                    <Cloud className="w-4 h-4 text-[#FBBF24] shrink-0 mt-0.5" />
+                    <span>{profile.reframeDesk.highlights[0]}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Sliders className="w-4 h-4 text-[#FBBF24] shrink-0 mt-0.5" />
+                    <span>{profile.reframeDesk.highlights[1]}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Cpu className="w-4 h-4 text-[#FBBF24] shrink-0 mt-0.5" />
+                    <span>{profile.reframeDesk.highlights[2]}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Usb className="w-4 h-4 text-[#FBBF24] shrink-0 mt-0.5" />
+                    <span>{profile.reframeDesk.highlights[3]}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+                <a
+                  href={profile.reframeDesk.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D62220] hover:bg-[#B51B19] text-sm font-bold text-white transition-colors"
+                >
+                  <span>{profile.reframeDesk.cta}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <span className="text-xs text-slate-400">
+                  {profile.reframeDesk.note}
+                </span>
+              </div>
+            </div>
+
+            <div className="md:col-span-5 relative min-h-[210px] sm:min-h-[240px] md:min-h-full">
+              <img
+                src="/images/gallery-gopro.jpg"
+                alt="Denilson com capacete e câmera GoPro pronta para gravação nas trilhas"
+                loading="lazy"
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-l from-transparent via-transparent to-[#111317]/80" />
+            </div>
+          </div>
+        </section>
+
+        {/* 5. REAL PHOTO GALLERY */}
         <PhotoGallery />
 
         {/* 5. DIRECT COMMERCIAL CONTACT STRIP */}

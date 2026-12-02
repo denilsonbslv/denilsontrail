@@ -45,6 +45,22 @@ export const profile = {
     url: 'https://collshp.com/dtrail?view=storefront',
     cta: 'Ver seleção na Shopee',
   },
+  reframeDesk: {
+    name: 'ReframeDesk',
+    badge: 'App para Windows 10/11 criado por mim',
+    title: 'ReframeDesk — sua GoPro no PC, sem extensão',
+    description:
+      'Aplicativo desktop nativo que desenvolvi para gerenciar a Nuvem GoPro, editar enquadramento e lentes em tempo real, baixar vídeos com aceleração por GPU e transferir direto da câmera via USB-C ou Bluetooth.',
+    url: 'https://www.reframedesk.site/',
+    cta: 'Conhecer o ReframeDesk',
+    note: 'Plano grátis + 7 dias grátis do Pro sem cartão',
+    highlights: [
+      'Biblioteca na Nuvem GoPro e álbuns compartilháveis grátis',
+      'Editor Reframe, lentes (Wide a HyperView) e corte com telemetria',
+      'Download original grátis e fila FFmpeg GPU em 4K no Pro',
+      'Câmera GoPro via Bluetooth BLE e transferência USB-C (40–60 MB/s)',
+    ],
+  },
   headlineMetrics: [
     { value: '1,91M+', label: 'Visualizações por mês' },
     { value: '940 mil', label: 'Espectadores únicos mensais' },
