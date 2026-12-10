@@ -1,48 +1,125 @@
+// ---- Configuração por variáveis de ambiente (Vercel > Settings > Environment Variables) ----
+// Sem a variável definida, vale o fallback — o site continua igual.
+// Números crus; a formatação pt-BR é feita no código. Totais são calculados, não configurados.
+// Trocar um valor na Vercel exige redeploy (o Vite grava os valores no build); não precisa de commit.
+
+const envRecord = import.meta.env as unknown as Record<string, string | undefined>;
+
+function env(key: string, fallback: string): string {
+  const value = envRecord[key];
+  return value !== undefined && value !== '' ? value : fallback;
+}
+
+function envNum(key: string, fallback: number): number {
+  const parsed = Number(env(key, ''));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+/** Compacto pt-BR: 25677 -> '25,7 mil'; 492172 -> '492 mil'; 1522128 -> '1,52M'. */
+function formatCompact(value: number): string {
+  if (value >= 1_000_000) {
+    const text = (Math.floor((value / 1_000_000) * 100) / 100)
+      .toFixed(2)
+      .replace('.', ',')
+      .replace(/,?0+$/, '');
+    return `${text}M`;
+  }
+  if (value >= 100_000) {
+    return `${Math.floor(value / 1000)} mil`;
+  }
+  const text = (Math.round((value / 1000) * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '');
+  return `${text} mil`;
+}
+
+/** Compacto com 1 casa sempre: 430200 -> '430,2 mil'; 238672 -> '238,7 mil'. */
+function formatCompact1dp(value: number): string {
+  if (value >= 1_000_000) return formatCompact(value);
+  const text = (Math.round((value / 1000) * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '');
+  return `${text} mil`;
+}
+
+function formatFull(value: number): string {
+  return value.toLocaleString('pt-BR');
+}
+
+function formatWhatsappDisplay(number: string): string {
+  const digits = number.replace(/\D/g, '');
+  const local = digits.startsWith('55') ? digits.slice(2) : digits;
+  return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+}
+
+// ---- Números (Instagram 30 dias; YouTube/TikTok 28 dias) ----
+const igFollowers = envNum('VITE_IG_FOLLOWERS', 25677);
+const igViews = envNum('VITE_IG_VIEWS_30D', 1522128);
+const igViewers = envNum('VITE_IG_VIEWERS', 657002);
+const igInteractions = envNum('VITE_IG_INTERACTIONS', 72844);
+// Alcance do Instagram (contas alcançadas) — último valor exibido no site; atualizar quando houver novo pull do Insights.
+const igReach = envNum('VITE_IG_REACH', 430200);
+const ytSubscribers = envNum('VITE_YT_SUBSCRIBERS', 13173);
+const ytViews = envNum('VITE_YT_VIEWS_28D', 492172);
+const ytViewers = envNum('VITE_YT_VIEWERS', 238672);
+// TikTok mantém os valores atuais do site até decisão em contrário (Studio 09/12: 12455 / 340600 / 196100).
+const ttFollowers = envNum('VITE_TT_FOLLOWERS', 12367);
+const ttViews = envNum('VITE_TT_VIEWS_28D', 480600);
+const ttViewers = envNum('VITE_TT_VIEWERS', 294600);
+
+const totalViews = igViews + ytViews + ttViews;
+const totalViewers = igViewers + ytViewers + ttViewers;
+const totalFollowers = igFollowers + ytSubscribers + ttFollowers;
+const igInteractionRate = ((igInteractions / igViews) * 100).toFixed(2).replace('.', ',');
+
+// ---- Links e destaques ----
+const whatsappNumber = env('VITE_WHATSAPP_NUMBER', '5584981466853');
+const whatsappMessage = 'Olá Denilson! Vi seu site e gostaria de conversar sobre uma parceria.';
+const featuredVideoId = env('VITE_FEATURED_VIDEO_ID', 'qpictTAJH2Y');
+
 export const profile = {
   brandName: 'DenilsonTrail',
   handle: '@denilsontrail',
   tagline: 'Off-road real, testes de campo e dicas na XR 300L Tornado.',
   location: 'Natal, RN — atuação em todo o Brasil',
-  email: 'denilson.bslv@gmail.com',
-  whatsappDisplay: '(84) 98146-6853',
-  whatsappUrl:
-    'https://wa.me/5584981466853?text=Ol%C3%A1%20Denilson!%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20parceria.',
+  email: env('VITE_EMAIL', 'denilson.bslv@gmail.com'),
+  whatsappDisplay: formatWhatsappDisplay(whatsappNumber),
+  whatsappUrl: `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`,
   socials: {
     instagram: {
       label: 'Instagram',
       handle: '@denilsontrail',
-      metric: '25,7 mil seguidores',
-      views: '1,52M views/mês',
-      url: 'https://www.instagram.com/denilsontrail/',
+      metric: `${formatCompact(igFollowers)} seguidores`,
+      views: `${formatCompact(igViews)} views/mês`,
+      url: env('VITE_INSTAGRAM_URL', 'https://www.instagram.com/denilsontrail/'),
     },
     youtube: {
       label: 'YouTube',
       handle: '@denilsontrail',
-      metric: '13,2 mil inscritos',
-      views: '492 mil views/mês',
-      url: 'https://www.youtube.com/@denilsontrail',
+      metric: `${formatCompact(ytSubscribers)} inscritos`,
+      views: `${formatCompact(ytViews)} views/mês`,
+      url: env('VITE_YOUTUBE_URL', 'https://www.youtube.com/@denilsontrail'),
     },
     tiktok: {
       label: 'TikTok',
       handle: '@denilsontrail',
-      metric: '12,3 mil seguidores',
-      views: '480 mil views/mês',
-      url: 'https://www.tiktok.com/@denilsontrail',
+      metric: `${formatCompact(ttFollowers)} seguidores`,
+      views: `${formatCompact(ttViews)} views/mês`,
+      url: env('VITE_TIKTOK_URL', 'https://www.tiktok.com/@denilsontrail'),
     },
   },
   featuredVideo: {
-    id: 'qpictTAJH2Y',
-    title: 'A LAGOA ENGOLIU A TORNADO 300! 😱',
-    subtitle: 'Vídeo mais visto do canal — porta de entrada para conhecer o conteúdo na prática.',
-    watchUrl: 'https://www.youtube.com/watch?v=qpictTAJH2Y',
-    embedUrl: 'https://www.youtube.com/embed/qpictTAJH2Y?autoplay=1&rel=0',
-    thumbnailUrl: 'https://i.ytimg.com/vi/qpictTAJH2Y/hqdefault.jpg',
-    hqThumbnailUrl: 'https://i.ytimg.com/vi/qpictTAJH2Y/maxresdefault.jpg',
+    id: featuredVideoId,
+    title: env('VITE_FEATURED_VIDEO_TITLE', 'A LAGOA ENGOLIU A TORNADO 300! 😱'),
+    subtitle: env(
+      'VITE_FEATURED_VIDEO_SUBTITLE',
+      'Vídeo mais visto do canal — porta de entrada para conhecer o conteúdo na prática.',
+    ),
+    watchUrl: `https://www.youtube.com/watch?v=${featuredVideoId}`,
+    embedUrl: `https://www.youtube.com/embed/${featuredVideoId}?autoplay=1&rel=0`,
+    thumbnailUrl: `https://i.ytimg.com/vi/${featuredVideoId}/hqdefault.jpg`,
+    hqThumbnailUrl: `https://i.ytimg.com/vi/${featuredVideoId}/maxresdefault.jpg`,
   },
   kitLink: {
     title: 'Meu kit de equipamentos e peças',
     description: 'Seleção dos acessórios, proteções e equipamentos que realmente uso nas trilhas.',
-    url: 'https://collshp.com/dtrail?view=storefront',
+    url: env('VITE_KIT_URL', 'https://collshp.com/dtrail?view=storefront'),
     cta: 'Ver seleção na Shopee',
   },
   reframeDesk: {
@@ -51,7 +128,7 @@ export const profile = {
     title: 'ReframeDesk — sua GoPro no PC, sem extensão',
     description:
       'Aplicativo desktop nativo que desenvolvi para gerenciar a Nuvem GoPro, editar enquadramento e lentes em tempo real, baixar vídeos com aceleração por GPU e transferir direto da câmera via USB-C ou Bluetooth.',
-    url: 'https://www.reframedesk.site/',
+    url: env('VITE_REFRAMEDESK_URL', 'https://www.reframedesk.site/'),
     cta: 'Conhecer o ReframeDesk',
     note: 'Plano grátis + 7 dias grátis do Pro sem cartão',
     highlights: [
@@ -62,39 +139,39 @@ export const profile = {
     ],
   },
   headlineMetrics: [
-    { value: '2,49M+', label: 'Visualizações por mês' },
-    { value: '1,19M', label: 'Espectadores únicos mensais' },
-    { value: '51,2 mil', label: 'Seguidores somados' },
+    { value: `${formatCompact(totalViews)}+`, label: 'Visualizações por mês' },
+    { value: formatCompact(totalViewers), label: 'Espectadores únicos mensais' },
+    { value: formatCompact(totalFollowers), label: 'Seguidores somados' },
     { value: '91,1%', label: 'Público masculino no Instagram' },
   ],
   platformDetails: [
     {
       name: 'Instagram',
       handle: '@denilsontrail',
-      views: '1.522.128',
+      views: formatFull(igViews),
       period: 'últimos 30 dias',
-      followers: '25.677 seguidores',
-      reach: '430,2 mil contas alcançadas',
-      highlight: '72,8 mil interações (4,79%) e 95,5% Brasil',
+      followers: `${formatFull(igFollowers)} seguidores`,
+      reach: `${formatCompact1dp(igReach)} contas alcançadas`,
+      highlight: `${formatCompact(igInteractions)} interações (${igInteractionRate}%) e 95,5% Brasil`,
       accent: 'crimson',
     },
     {
       name: 'TikTok',
       handle: '@denilsontrail',
-      views: '480.600',
+      views: formatFull(ttViews),
       period: 'últimos 28 dias',
-      followers: '12.367 seguidores',
-      reach: '294,6 mil espectadores únicos',
+      followers: `${formatFull(ttFollowers)} seguidores`,
+      reach: `${formatCompact1dp(ttViewers)} espectadores únicos`,
       highlight: '19,4% das views vêm diretamente de pesquisa',
       accent: 'ink',
     },
     {
       name: 'YouTube',
       handle: '@denilsontrail',
-      views: '492.172',
+      views: formatFull(ytViews),
       period: 'últimos 28 dias',
-      followers: '13.173 inscritos',
-      reach: '238,7 mil público mensal',
+      followers: `${formatFull(ytSubscribers)} inscritos`,
+      reach: `${formatCompact1dp(ytViewers)} público mensal`,
       highlight: '28% via pesquisa orgânica e 28% assistido em TV',
       accent: 'amber',
     },
