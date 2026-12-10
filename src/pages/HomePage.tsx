@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Backpack, Check, Cloud, Copy, Cpu, ExternalLink, FileText, Mail, MapPin, Monitor, Sliders, Usb } from 'lucide-react';
 import { profile } from '../data/profile';
-import { InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from '../components/Icons';
+import { InstagramIcon, TikTokIcon, YouTubeIcon } from '../components/Icons';
 import { VideoSpotlight } from '../components/VideoSpotlight';
 import { PhotoGallery } from '../components/PhotoGallery';
 
@@ -61,12 +61,10 @@ export function HomePage() {
                 <span>Mídia Kit</span>
               </a>
               <a
-                href={profile.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${profile.email}`}
                 className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D62220] hover:bg-[#B51B19] text-sm font-semibold text-white transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4" />
+                <Mail className="w-4 h-4" />
                 <span>Parcerias</span>
               </a>
             </div>
@@ -123,15 +121,6 @@ export function HomePage() {
               >
                 <TikTokIcon className="w-4 h-4" />
                 <span>TikTok</span>
-              </a>
-              <a
-                href={profile.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-xs sm:text-sm font-semibold text-white transition-colors"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp comercial</span>
               </a>
             </div>
           </div>
@@ -193,13 +182,11 @@ export function HomePage() {
                   <span>Abrir Mídia Kit e PDFs</span>
                 </a>
                 <a
-                  href={profile.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${profile.email}`}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/18 border border-white/16 text-sm font-semibold text-white transition-colors"
                 >
-                  <WhatsAppIcon className="w-4 h-4 text-[#4ADE80]" />
-                  <span>Conversar no WhatsApp</span>
+                  <Mail className="w-4 h-4 text-[#4ADE80]" />
+                  <span>Enviar e-mail</span>
                 </a>
               </div>
             </div>
@@ -411,21 +398,11 @@ export function HomePage() {
               Contato comercial direto
             </h2>
             <p className="text-sm text-[#525B68] mt-1 max-w-xl">
-              Para propostas de testes, campanhas, eventos ou permutas técnicas, fale direto comigo por WhatsApp ou e-mail.
+              Para propostas de testes, campanhas, eventos ou permutas técnicas, fale direto comigo por e-mail.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
-            <a
-              href={profile.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-sm font-bold text-white transition-colors"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>{profile.whatsappDisplay}</span>
-            </a>
-
             <button
               type="button"
               onClick={handleCopyEmail}

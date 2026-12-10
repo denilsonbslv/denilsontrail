@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, Check, Copy, Download, Mail, MapPin } from 'lucide-react';
 import { profile } from '../data/profile';
-import { InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from '../components/Icons';
+import { InstagramIcon, TikTokIcon, YouTubeIcon } from '../components/Icons';
 
 export function MidiaKitPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -44,13 +44,11 @@ export function MidiaKitPage() {
             </a>
 
             <a
-              href={profile.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-xs sm:text-sm font-bold text-white transition-colors"
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D62220] hover:bg-[#B51B19] text-xs sm:text-sm font-bold text-white transition-colors"
             >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>WhatsApp comercial</span>
+              <Mail className="w-4 h-4" />
+              <span>E-mail</span>
             </a>
           </nav>
 
@@ -292,22 +290,12 @@ export function MidiaKitPage() {
                 Vamos montar uma ação sob medida?
               </h2>
               <p className="text-sm text-slate-300 mt-1.5">
-                Envie seu objetivo ou briefing por WhatsApp ou e-mail.
+                Envie seu objetivo ou briefing por e-mail.
               </p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
-            <a
-              href={profile.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-sm font-bold text-white transition-colors"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>{profile.whatsappDisplay}</span>
-            </a>
-
             <button
               type="button"
               onClick={handleCopyEmail}

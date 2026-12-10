@@ -42,12 +42,6 @@ function formatFull(value: number): string {
   return value.toLocaleString('pt-BR');
 }
 
-function formatWhatsappDisplay(number: string): string {
-  const digits = number.replace(/\D/g, '');
-  const local = digits.startsWith('55') ? digits.slice(2) : digits;
-  return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
-}
-
 // ---- Números (Instagram 30 dias; YouTube/TikTok 28 dias) ----
 const igFollowers = envNum('VITE_IG_FOLLOWERS', 25677);
 const igViews = envNum('VITE_IG_VIEWS_30D', 1522128);
@@ -69,8 +63,6 @@ const totalFollowers = igFollowers + ytSubscribers + ttFollowers;
 const igInteractionRate = ((igInteractions / igViews) * 100).toFixed(2).replace('.', ',');
 
 // ---- Links e destaques ----
-const whatsappNumber = env('VITE_WHATSAPP_NUMBER', '5584981466853');
-const whatsappMessage = 'Olá Denilson! Vi seu site e gostaria de conversar sobre uma parceria.';
 const featuredVideoId = env('VITE_FEATURED_VIDEO_ID', 'qpictTAJH2Y');
 
 export const profile = {
@@ -79,8 +71,6 @@ export const profile = {
   tagline: 'Off-road real, testes de campo e dicas na XR 300L Tornado.',
   location: 'Natal, RN — atuação em todo o Brasil',
   email: env('VITE_EMAIL', 'denilson.bslv@gmail.com'),
-  whatsappDisplay: formatWhatsappDisplay(whatsappNumber),
-  whatsappUrl: `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`,
   socials: {
     instagram: {
       label: 'Instagram',
@@ -213,7 +203,7 @@ export const profile = {
     {
       title: 'Combos de Stories e parceria mensal',
       description:
-        'Sequências diretas para os 91,6% de seguidores fiéis nos Stories com link, WhatsApp ou cupom, ou presença recorrente ao longo do mês.',
+        'Sequências diretas para os 91,6% de seguidores fiéis nos Stories com link ou cupom, ou presença recorrente ao longo do mês.',
       tag: 'Recorrência',
     },
   ],
